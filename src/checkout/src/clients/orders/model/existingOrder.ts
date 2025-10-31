@@ -28,14 +28,15 @@
  * Do not edit the class manually.
  */
 
+import { RequestFile } from '../api';
 import { OrderItem } from './orderItem';
+import { ShippingAddress } from './shippingAddress';
 
 export class ExistingOrder {
-  'email'?: string;
-  'firstName'?: string;
   'id'?: string;
+  'shippingAddress'?: ShippingAddress;
   'items'?: Array<OrderItem>;
-  'lastName'?: string;
+  'createdDate'?: Date;
 
   static discriminator: string | undefined = undefined;
 
@@ -44,16 +45,6 @@ export class ExistingOrder {
     baseName: string;
     type: string;
   }> = [
-    {
-      name: 'email',
-      baseName: 'email',
-      type: 'string',
-    },
-    {
-      name: 'firstName',
-      baseName: 'firstName',
-      type: 'string',
-    },
     {
       name: 'id',
       baseName: 'id',
@@ -65,13 +56,19 @@ export class ExistingOrder {
       type: 'Array<OrderItem>',
     },
     {
-      name: 'lastName',
-      baseName: 'lastName',
-      type: 'string',
+      name: 'shippingAddress',
+      baseName: 'shippingAddress',
+      type: 'ShippingAddress',
     },
+    {
+      name: 'createdDate',
+      baseName: 'createdDate',
+      type: 'Date',
+    }
   ];
 
   static getAttributeTypeMap() {
     return ExistingOrder.attributeTypeMap;
   }
 }
+
